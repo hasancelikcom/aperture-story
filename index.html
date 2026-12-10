@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Open a seven-blade photographic iris by scrolling. An interactive optical study by Hasan Çelik.">
+  <title>Aperture Story — Hasan Çelik</title>
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>
+    .story { height: auto; }
+    .stage { --end: 1; }
+    .console, #credits-button, .intro p, .frame-title { display: none; }
+  </style></noscript>
+  <script src="lens.js" defer></script>
+  <script src="story.js" defer></script>
+</head>
+<body>
+  <main id="story" class="story">
+    <section class="stage" aria-labelledby="title">
+      <div class="scene"><img src="media/istanbul.webp" data-focus-x="0.50" data-focus-y="0.33" alt="An illuminated ferry crosses the Golden Horn at dusk. Galata Tower rises above the waterfront, with Galata Bridge to the right. AI-generated Istanbul scene." fetchpriority="high"></div>
+      <canvas id="lens" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <header class="mast">
+        <a class="maker" href="https://hasancelik.com">Hasan Çelik</a>
+        <nav aria-label="Project links"><button id="credits-button" type="button">Credits</button><a href="https://github.com/hasancelikcom/aperture-story">Source code <span aria-hidden="true">↗</span></a></nav>
+      </header>
+      <div class="intro">
+        <h1 id="title">Aperture<br> Story</h1>
+        <p>Seven blades open onto Istanbul.<br> Scroll to look through the lens.</p>
+      </div>
+      <div class="frame-title" aria-hidden="true"><span>AI-generated city study</span><strong>Istanbul</strong></div>
+      <footer class="console">
+        <button class="play" id="travel" type="button"><span class="arrow" aria-hidden="true">↓</span><span id="travel-label">Open the iris</span></button>
+        <div class="meter">
+          <div class="meter-title"><label for="aperture">Virtual aperture</label><output for="aperture" id="fstop" aria-live="off">ƒ/16</output></div>
+          <input type="range" id="aperture" min="0" max="100" step="1" value="0" aria-label="Lens travel" aria-valuetext="At the start, illustrative f/16">
+          <div class="scale" aria-hidden="true"><span>16</span><span>1.4</span></div>
+        </div>
+      </footer>
+      <noscript><p class="nojs">Enable JavaScript to open the iris. <a href="media/istanbul.webp">View the AI-generated Istanbul study.</a></p></noscript>
+    </section>
+  </main>
+  <dialog id="credits-dialog" aria-labelledby="credits-title">
+    <form method="dialog"><button class="close" aria-label="Close credits">×</button></form>
+    <h2 id="credits-title">Behind the lens</h2>
+    <p>Design and interactive study by <a href="https://hasancelik.com">Hasan Çelik</a>. The seven iris blades and lens barrel are drawn in your browser.</p>
+    <p id="photo-credit">Nano Banana 3 in Google Gemini generated the Istanbul scene. It depicts a ferry on the Golden Horn below Galata Tower at dusk.</p>
+    <p class="note">The f-stops illustrate the virtual iris opening. The city image keeps a fixed exposure throughout the study.</p>
+  </dialog>
+</body>
+</html>
