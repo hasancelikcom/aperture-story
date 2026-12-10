@@ -2,51 +2,153 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111318">
-  <meta name="description" content="Open a seven-blade photographic iris by scrolling. An interactive optical study by Hasan Çelik.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0f">
+  <meta name="description" content="Take a photographic lens apart, halve its aperture and see the light drop to a quarter, then travel through the glass to Istanbul. An interactive optics study by Hasan Çelik.">
   <title>Aperture Story — Hasan Çelik</title>
   <link rel="stylesheet" href="style.css">
   <noscript><style>
-    .story { height: auto; }
-    .stage { --end: 1; }
-    .console, #credits-button, .intro p, .frame-title { display: none; }
+    .stage .city { opacity: .32; }
+    .dock, .aperture-control, .scale-ticks, .prompt, .only-3d { display: none; }
   </style></noscript>
-  <script src="lens.js" defer></script>
   <script src="story.js" defer></script>
+  <script type="module" src="lens.js"></script>
 </head>
 <body>
-  <main id="story" class="story">
-    <section class="stage" aria-labelledby="title">
-      <div class="scene"><img src="media/istanbul.webp" data-focus-x="0.50" data-focus-y="0.33" alt="An illuminated ferry crosses the Golden Horn at dusk. Galata Tower rises above the waterfront, with Galata Bridge to the right. AI-generated Istanbul scene." fetchpriority="high"></div>
-      <canvas id="lens" aria-hidden="true"></canvas>
-      <div class="shade" aria-hidden="true"></div>
-      <header class="mast">
-        <a class="maker" href="https://hasancelik.com">Hasan Çelik</a>
-        <nav aria-label="Project links"><button id="credits-button" type="button">Credits</button><a href="https://github.com/hasancelikcom/aperture-story">Source code <span aria-hidden="true">↗</span></a></nav>
-      </header>
-      <div class="intro">
-        <h1 id="title">Aperture<br> Story</h1>
-        <p>Seven blades open onto Istanbul.<br> Scroll to look through the lens.</p>
+  <a class="skip" href="#experiment">Skip to the aperture experiment</a>
+
+  <header class="mast">
+    <a class="maker" href="https://hasancelik.com">Hasan Çelik</a>
+    <nav aria-label="Project links">
+      <button id="credits-button" type="button">Credits</button>
+      <a href="https://github.com/hasancelikcom/aperture-story">Source code <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <div class="stage">
+    <img class="city" src="media/istanbul.webp" width="2560" height="1440" fetchpriority="high" alt="An illuminated ferry crosses the Golden Horn at dusk. Galata Tower rises above the waterfront, with Galata Bridge to the right. AI-generated Istanbul scene.">
+    <canvas id="lens3d" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="labels" aria-hidden="true">
+    <span class="label" data-part="front"><b>Front group</b> gathers</span>
+    <span class="label" data-part="iris"><b>Iris</b> Ø <span data-out="diameter">8.8 mm</span></span>
+    <span class="label" data-part="rear"><b>Rear group</b> focuses</span>
+    <span class="label" data-part="sensor"><b>Sensor</b> records</span>
+  </div>
+
+  <main id="story">
+    <section class="chapter" id="object" aria-labelledby="title">
+      <div class="card">
+        <p class="kicker"><span>01</span> The object</p>
+        <h1 id="title">Aperture Story</h1>
+        <p class="lede">Every photograph is light squeezed through a hole. This lens does the squeezing. Scroll, and it comes apart.</p>
       </div>
-      <div class="frame-title" aria-hidden="true"><span>AI-generated city study</span><strong>Istanbul</strong></div>
-      <footer class="console">
-        <button class="play" id="travel" type="button"><span class="arrow" aria-hidden="true">↓</span><span id="travel-label">Open the iris</span></button>
-        <div class="meter">
-          <div class="meter-title"><label for="aperture">Virtual aperture</label><output for="aperture" id="fstop" aria-live="off">ƒ/16</output></div>
-          <input type="range" id="aperture" min="0" max="100" step="1" value="0" aria-label="Lens travel" aria-valuetext="At the start, illustrative f/16">
-          <div class="scale" aria-hidden="true"><span>16</span><span>1.4</span></div>
+    </section>
+
+    <section class="chapter" id="apart" aria-labelledby="apart-title">
+      <div class="card">
+        <p class="kicker"><span>02</span> Taken apart</p>
+        <h2 id="apart-title">Four parts on one straight line</h2>
+        <ol class="parts">
+          <li><b>Front group</b> Two glass elements gather the city’s light. The violet-green glints come from their anti-reflection coating.</li>
+          <li><b>Iris</b> Seven steel blades set the size of the hole.</li>
+          <li><b>Rear group</b> Bends the light so it lands sharp.</li>
+          <li><b>Sensor</b> Where light becomes a picture. This one is cut to the scene’s 16:9 frame.</li>
+        </ol>
+        <p class="hint only-3d">Drag sideways to turn the lens. The barrel is cut away so you can see inside.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="experiment" aria-labelledby="exp-title">
+      <div class="card card--panel">
+        <p class="kicker"><span>03</span> The experiment</p>
+        <h2 id="exp-title">Halve the hole</h2>
+        <p class="setup">Shutter <b>1/125 s</b> and <b>ISO 100</b> stay fixed. Only the ƒ-number <i>N</i> changes, and the hole is the focal length divided by it: <b>50 mm ÷ N</b>.</p>
+
+        <div class="aperture-control" role="group" aria-label="Aperture">
+          <button type="button" class="step" data-step="-1"><span aria-hidden="true">‹</span> Open up</button>
+          <output class="fnum" data-out="f" aria-hidden="true">ƒ/5.6</output>
+          <button type="button" class="step" data-step="1">Stop down <span aria-hidden="true">›</span></button>
+          <input class="stop-range" type="range" min="0" max="7" step="1" value="4" aria-label="ƒ-number">
+          <div class="scale-ticks" aria-hidden="true"><span>1.4</span><span>2</span><span>2.8</span><span>4</span><span>5.6</span><span>8</span><span>11</span><span>16</span></div>
         </div>
-      </footer>
-      <noscript><p class="nojs">Enable JavaScript to open the iris. <a href="media/istanbul.webp">View the AI-generated Istanbul study.</a></p></noscript>
+
+        <div class="instrument">
+          <svg class="pupil" viewBox="-60 -60 120 120" role="img" aria-labelledby="pupil-title">
+            <title id="pupil-title">The aperture drawn to scale. The dashed ring is ƒ/1.4, the faint disc the previous setting.</title>
+            <circle class="pupil-max" r="53"/>
+            <circle class="pupil-was" r="13.3"/>
+            <circle class="pupil-now" r="13.3"/>
+            <line class="pupil-bar" x1="-15" x2="15" y1="57" y2="57"/>
+          </svg>
+          <dl class="readout">
+            <div><dt>Hole</dt><dd data-out="diameter">8.8 mm</dd></div>
+            <div><dt>Area</dt><dd data-out="area">61.4 mm²</dd></div>
+            <div><dt>Light</dt><dd><span data-out="light">×1</span> <small data-out="stops">reference</small></dd></div>
+          </dl>
+        </div>
+        <p class="scale-note" aria-hidden="true">Drawn to scale · bar = 10 mm · light against ƒ/5.6</p>
+
+        <figure class="sensor-preview only-2d">
+          <img class="sensor-thumb" src="media/istanbul.webp" width="2560" height="1440" alt="">
+          <figcaption>On the sensor, upside down as the lens projects it.</figcaption>
+        </figure>
+
+        <p class="prompt">Try it: from ƒ/2.8 to ƒ/5.6 the hole becomes half as wide. How much light is left? Guess, then step there.</p>
+        <p class="discovery" aria-live="polite" data-discovery></p>
+        <p class="note only-3d">The blur on the sensor approximates depth of field. One flat generated frame has no depth data, so the blur is painted by distance from the ferry’s row and grows with the hole.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="through" aria-labelledby="through-title">
+      <div class="card">
+        <p class="kicker"><span>04</span> Through the glass</p>
+        <h2 id="through-title">Follow the light in</h2>
+        <p>Through the front group, the hole you chose and the rear group, onto the sensor. A lens projects the city upside down. The camera’s software turns it upright.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="istanbul" aria-labelledby="city-title">
+      <div class="card card--photo">
+        <p class="kicker"><span>05</span> AI-generated city study</p>
+        <h2 id="city-title" class="city-title">Istanbul</h2>
+        <p class="exif"><span data-out="f">ƒ/5.6</span> · 1/125 s · ISO 100 · <span data-out="verdict">reference exposure</span></p>
+        <details class="photo-details">
+          <summary>Exposure and credits</summary>
+          <div class="aperture-control aperture-control--mini" role="group" aria-label="Re-expose the city">
+            <button type="button" class="step" data-step="-1"><span aria-hidden="true">‹</span> Open up</button>
+            <output class="fnum" data-out="f" aria-hidden="true">ƒ/5.6</output>
+            <button type="button" class="step" data-step="1">Stop down <span aria-hidden="true">›</span></button>
+            <input class="stop-range" type="range" min="0" max="7" step="1" value="4" aria-label="ƒ-number for the city">
+          </div>
+          <p class="credit">Nano Banana 3 in Google Gemini generated the scene: a ferry on the Golden Horn below Galata Tower at dusk. The lens, iris and sensor are drawn in your browser. Exposure is simulated on that one fixed frame.</p>
+          <p class="credit">Design and code by <a href="https://hasancelik.com">Hasan Çelik</a> · <a href="https://github.com/hasancelikcom/aperture-story">Source code</a></p>
+        </details>
+        <p class="actions"><a href="#object">Back to the lens <span aria-hidden="true">↑</span></a></p>
+      </div>
     </section>
   </main>
+
+  <nav class="dock" aria-label="Chapters">
+    <button id="tour" type="button" class="tour"><span class="tour-icon" aria-hidden="true">▶</span> <span id="tour-label">Play the 9-second tour</span></button>
+    <ol class="chapters">
+      <li><a href="#object" aria-label="Chapter 1, The object">01</a></li>
+      <li><a href="#apart" aria-label="Chapter 2, Taken apart">02</a></li>
+      <li><a href="#experiment" aria-label="Chapter 3, The experiment">03</a></li>
+      <li><a href="#through" aria-label="Chapter 4, Through the glass">04</a></li>
+      <li><a href="#istanbul" aria-label="Chapter 5, Istanbul">05</a></li>
+    </ol>
+    <div class="progress" aria-hidden="true"><i></i></div>
+  </nav>
+
   <dialog id="credits-dialog" aria-labelledby="credits-title">
     <form method="dialog"><button class="close" aria-label="Close credits">×</button></form>
     <h2 id="credits-title">Behind the lens</h2>
-    <p>Design and interactive study by <a href="https://hasancelik.com">Hasan Çelik</a>. The seven iris blades and lens barrel are drawn in your browser.</p>
+    <p>Design, code and optics study by <a href="https://hasancelik.com">Hasan Çelik</a>.</p>
     <p id="photo-credit">Nano Banana 3 in Google Gemini generated the Istanbul scene. It depicts a ferry on the Golden Horn below Galata Tower at dusk.</p>
-    <p class="note">The f-stops illustrate the virtual iris opening. The city image keeps a fixed exposure throughout the study.</p>
+    <p>The lens, iris and sensor are 3D models rendered live with <a href="vendor/three/LICENSE">Three.js</a> (MIT licence). Without WebGL the page shows a flat version of the same experiment.</p>
+    <p class="note">The optics are simplified on purpose. The hole’s diameter is 50 mm ÷ N, and the seven-blade opening has the same area as that circle. Relative light is (5.6 ÷ N)² against ƒ/5.6, where the frame appears as generated. Brightness is scaled by that ratio raised to 1/2.2, a gamma approximation of linear light. Depth-of-field blur is an approximation painted onto one flat generated frame.</p>
   </dialog>
 </body>
 </html>
